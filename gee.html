@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeeLight Enterprise — Nakuru</title>
+  <link rel="stylesheet" href="gee.css">
+
+  <!-- ============================================================
+       GEELIGHT ENTERPRISE WEBSITE
+       Built for: GeeLight Enterprise, Nakuru, Kenya
+       Sections: Nav, Ticker, Hero, Stats, Products, Cart,
+                 Order Form, Delivery Info, Contact, Footer
+       To customise:
+         1. Search "YOUR_WHATSAPP_NUMBER" and replace with your number
+         2. Update product names, descriptions & prices in the
+            PRODUCTS ARRAY section
+         3. Update business details in the FOOTER section
+  ============================================================ -->
+</head>
+<body>
+
+<div class="site">
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <a class="nav-logo" href="#">Gee<span>Light</span> Enterprise</a>
+    <div class="nav-links">
+      <a onclick="scrollToSection('products-section')">Products</a>
+      <a onclick="scrollToSection('delivery-section')">Delivery</a>
+      <a onclick="scrollToSection('contact-section')">Contact</a>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      <!-- Cart icon -->
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      Cart <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </nav>
+
+  <!-- ===== SCROLLING TICKER ===== -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      <!-- Items are duplicated to create seamless loop -->
+      <span class="ticker-item"><span class="ticker-dot"></span>Business cards from KES 500</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Same-day delivery in Nakuru CBD</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Executive notebooks &amp; pens in stock</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Custom wall stickers — any size</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Free delivery on orders above KES 3,000</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Branded mugs &amp; tumblers available</span>
+      <!-- Duplicate for seamless scroll -->
+      <span class="ticker-item"><span class="ticker-dot"></span>Business cards from KES 500</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Same-day delivery in Nakuru CBD</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Executive notebooks &amp; pens in stock</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Custom wall stickers — any size</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Free delivery on orders above KES 3,000</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Branded mugs &amp; tumblers available</span>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <div class="hero">
+    <!-- Animated particles (injected by JS) -->
+    <div class="hero-particles" id="hero-particles"></div>
+
+    <div class="hero-eyebrow">Nakuru's premier printing &amp; gifts shop</div>
+    <h1><span class="typed-text" id="typed"></span></h1>
+    <p class="hero-sub">Executive notebooks, branded pens, kitchenwares, wall stickers &amp; more</p>
+
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToSection('products-section')">Shop now</button>
+      <button class="btn-outline" onclick="openWhatsApp()">WhatsApp order</button>
+    </div>
+
+    <div class="delivery-badge">
+      <span class="ping-dot"></span>
+      Delivering within Nakuru City
+    </div>
+  </div>
+
+  <!-- ===== STATS ROW ===== -->
+  <div class="stats-row">
+    <div class="stat-card" style="animation-delay:0.1s">
+      <div class="stat-num" id="s1">0+</div>
+      <div class="stat-label">Products available</div>
+    </div>
+    <div class="stat-card" style="animation-delay:0.2s">
+      <div class="stat-num" id="s2">0h</div>
+      <div class="stat-label">Same-day delivery</div>
+    </div>
+    <div class="stat-card" style="animation-delay:0.3s">
+      <div class="stat-num" id="s3">0%</div>
+      <div class="stat-label">Custom orders accepted</div>
+    </div>
+  </div>
+
+  <!-- ===== CART PANEL ===== -->
+  <div class="cart-panel" id="cart-panel">
+    <div class="section-title" style="margin-bottom:14px">Your cart</div>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="cart-total">Total: KES 0</div>
+    <button class="checkout-btn" onclick="showOrderForm()">Proceed to order</button>
+    <button class="wa-btn" onclick="orderViaWhatsApp()">Order via WhatsApp</button>
+  </div>
+
+  <!-- ===== ORDER FORM ===== -->
+  <div class="order-form" id="order-form">
+    <div class="section-title" style="margin-bottom:18px">Complete your order</div>
+    <div class="form-grid">
+      <div class="form-row">
+        <label>Full name</label>
+        <input type="text" id="cust-name" placeholder="Jane Wanjiku" />
+      </div>
+      <div class="form-row">
+        <label>Phone number</label>
+        <input type="tel" id="cust-phone" placeholder="07XX XXX XXX" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Delivery area in Nakuru</label>
+      <select id="cust-area">
+        <option value="">Select area...</option>
+        <option>Nakuru CBD</option>
+        <option>Milimani</option>
+        <option>Lanet</option>
+        <option>London</option>
+        <option>Section 58</option>
+        <option>Ngata</option>
+        <option>Freehold</option>
+        <option>Barnabas</option>
+        <option>Other (specify below)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Delivery address / landmark</label>
+      <input type="text" id="cust-address" placeholder="e.g. Near Nakuru Stadium" />
+    </div>
+    <div class="form-row">
+      <label>Notes (custom prints, colours, quantities, etc.)</label>
+      <textarea id="cust-notes" placeholder="Any special instructions..."></textarea>
+    </div>
+    <div class="order-summary" id="order-summary"></div>
+    <button class="submit-order" onclick="submitOrder()">Confirm order</button>
+    <div class="success-msg" id="success-msg">
+      <div class="check">✅</div>
+      <div style="font-size:17px;font-weight:600;margin:10px 0 6px">Order received!</div>
+      <div style="font-size:13px;color:#6b7a8d">We'll call you within 1 hour to confirm. Thank you!</div>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <div class="section" id="products-section">
+    <div class="section-header">
+      <div class="section-title">Our products</div>
+      <div style="font-size:12px;color:#6b7a8d" id="product-count"></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="filterCat('all', this)">All</div>
+      <div class="tab" onclick="filterCat('printing', this)">Printing</div>
+      <div class="tab" onclick="filterCat('stationery', this)">Stationery</div>
+      <div class="tab" onclick="filterCat('kitchenware', this)">Kitchenware</div>
+      <div class="tab" onclick="filterCat('decor', this)">Wall decor</div>
+    </div>
+    <div class="products" id="products-grid"></div>
+  </div>
+
+  <!-- ===== DELIVERY SECTION ===== -->
+  <div class="section" id="delivery-section">
+    <div class="section-title" style="margin-bottom:18px">Delivery info — Nakuru</div>
+    <div class="delivery-grid">
+      <div class="delivery-card" style="animation-delay:0.05s">
+        <div class="d-icon">🚚</div>
+        <h4>Same-day delivery</h4>
+        <p>Orders placed before 12 noon are delivered same day within Nakuru CBD.</p>
+      </div>
+      <div class="delivery-card" style="animation-delay:0.1s">
+        <div class="d-icon">📍</div>
+        <h4>Coverage area</h4>
+        <p>CBD, Milimani, Lanet, London, Section 58, Ngata, Freehold &amp; more.</p>
+      </div>
+      <div class="delivery-card" style="animation-delay:0.15s">
+        <div class="d-icon">💰</div>
+        <h4>Delivery fee</h4>
+        <p>KES 100–200 depending on area. Free delivery on orders above KES 3,000.</p>
+      </div>
+      <div class="delivery-card" style="animation-delay:0.2s">
+        <div class="d-icon">📞</div>
+        <h4>Confirm via call</h4>
+        <p>We call within 1 hour of your order to confirm details and agree delivery time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <div class="section" id="contact-section">
+    <div class="section-title" style="margin-bottom:18px">Get in touch</div>
+    <div class="delivery-grid">
+      <div class="delivery-card">
+        <div class="d-icon">💬</div>
+        <h4>WhatsApp</h4>
+        <p>Chat with us directly to place orders or ask about custom prints.</p>
+        <br>
+        <button class="wa-float" style="font-size:12px;padding:8px 16px;animation:none" onclick="openWhatsApp()">
+          Open WhatsApp
+        </button>
+      </div>
+      <div class="delivery-card">
+        <div class="d-icon">📍</div>
+        <h4>Location</h4>
+        <!-- UPDATE: your actual location/address below -->
+        <p>Nakuru Town, Kenya<br>Mon – Sat · 8:00 AM – 6:00 PM</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div>
+      <div class="brand">GeeLight Enterprise</div>
+      <p>Printing · Stationery · Kitchenware · Wall Decor</p>
+      <p>Nakuru, Kenya · Mon–Sat 8am–6pm</p>
+    </div>
+    <button class="wa-float" onclick="openWhatsApp()">WhatsApp us</button>
+  </footer>
+
+</div><!-- /.site -->
+
+
+<script>
+  /* ================================================================
+     GEELIGHT ENTERPRISE — JAVASCRIPT
+     ================================================================ */
+
+  /* ---------------------------------------------------------------
+     1. PRODUCTS ARRAY
+     Add, remove or edit products here.
+     Fields: id (unique number), name, desc, price (KES),
+             cat ('printing' | 'stationery' | 'kitchenware' | 'decor'),
+             emoji (displayed in product image area)
+  --------------------------------------------------------------- */
+  const products = [
+    { id:1,  name: "Business cards",       desc: "Full-colour, 350gsm, matte or gloss",     price: 500,  cat: "printing",    emoji: "🪪" },
+    { id:2,  name: "Flyers & brochures",   desc: "A5/A4, single or double-sided",           price: 800,  cat: "printing",    emoji: "📄" },
+    { id:3,  name: "Banners & posters",    desc: "Custom sizes, vivid print quality",       price: 2500, cat: "printing",    emoji: "🖼️" },
+    { id:4,  name: "T-shirt printing",     desc: "Custom logo or text on any colour",       price: 1200, cat: "printing",    emoji: "👕" },
+    { id:5,  name: "Executive notebook",   desc: "A5 hardcover, 200 pages, branded",        price: 850,  cat: "stationery",  emoji: "📓" },
+    { id:6,  name: "Executive pen set",    desc: "Metallic finish, gift box included",      price: 650,  cat: "stationery",  emoji: "🖊️" },
+    { id:7,  name: "Branded mug",          desc: "11oz ceramic, custom print",              price: 700,  cat: "kitchenware", emoji: "☕" },
+    { id:8,  name: "Branded tumbler",      desc: "Stainless steel, 500ml",                 price: 1100, cat: "kitchenware", emoji: "🥤" },
+    { id:9,  name: "Cutting board",        desc: "Bamboo, custom engraving available",     price: 1400, cat: "kitchenware", emoji: "🍽️" },
+    { id:10, name: "Wall beauty sticker",  desc: "Custom design, easy peel-off",           price: 950,  cat: "decor",       emoji: "✨" },
+    { id:11, name: "Inspirational wall art",desc:"Vinyl decal, various sizes",             price: 1200, cat: "decor",       emoji: "🎨" },
+    { id:12, name: "Photo wall collage",   desc: "Printed & cut to your arrangement",      price: 1800, cat: "decor",       emoji: "🖼️" },
+  ];
+
+  /* ---------------------------------------------------------------
+     2. WHATSAPP NUMBER
+     Replace with your real WhatsApp number (digits only, with country code).
+     Example Kenya number: 254712345678
+  --------------------------------------------------------------- */
+  const WA_NUMBER = "254788784284"; // <-- YOUR_WHATSAPP_NUMBER
+
+  /* ---------------------------------------------------------------
+     3. TYPEWRITER PHRASES
+     Edit these phrases to match your key selling points.
+  --------------------------------------------------------------- */
+  const PHRASES = [
+    "Quality prints & gifts",
+    "Executive stationery",
+    "Branded kitchenware",
+    "Wall decor & stickers",
+  ];
+
+
+  /* ================================================================
+     CART STATE
+  ================================================================ */
+  let cart = [];
+
+  /* ================================================================
+     RENDER PRODUCTS
+  ================================================================ */
+  function renderProducts(cat) {
+    const grid = document.getElementById('products-grid');
+    const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+    document.getElementById('product-count').textContent = filtered.length + ' items';
+
+    grid.innerHTML = filtered.map((p, i) => `
+      <div class="product-card" style="animation-delay:${i * 0.07}s">
+        <div class="product-img">
+          <span class="product-emoji">${p.emoji}</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-footer">
+            <span class="product-price">KES ${p.price.toLocaleString()}</span>
+            <button class="add-btn" onclick="addToCart(${p.id}, this)" title="Add to cart">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ================================================================
+     FILTER BY CATEGORY
+  ================================================================ */
+  function filterCat(cat, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const grid = document.getElementById('products-grid');
+    grid.style.opacity = '0';
+    grid.style.transform = 'translateY(10px)';
+    setTimeout(() => {
+      renderProducts(cat);
+      grid.style.transition = 'opacity 0.3s, transform 0.3s';
+      grid.style.opacity = '1';
+      grid.style.transform = 'translateY(0)';
+    }, 180);
+  }
+
+  /* ================================================================
+     CART — ADD ITEM
+  ================================================================ */
+  function addToCart(id, btn) {
+    // Ripple animation on button
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple-el';
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 500);
+
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(i => i.id === id);
+    if (existing) { existing.qty++; } else { cart.push({ ...product, qty: 1 }); }
+
+    updateCartUI();
+
+    // Bump animation on badge
+    const badge = document.getElementById('cart-count');
+    badge.classList.remove('bump');
+    void badge.offsetWidth; // reflow trick to restart animation
+    badge.classList.add('bump');
+
+    // Open cart panel
+    document.getElementById('cart-panel').classList.add('open');
+  }
+
+  /* ================================================================
+     CART — REMOVE ITEM
+  ================================================================ */
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCartUI();
+    if (cart.length === 0) {
+      document.getElementById('cart-panel').classList.remove('open');
+    }
+  }
+
+  /* ================================================================
+     CART — UPDATE UI
+  ================================================================ */
+  function updateCartUI() {
+    const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+    document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cart-total').textContent = 'Total: KES ' + total.toLocaleString();
+
+    document.getElementById('cart-items').innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <span>${i.name} ×${i.qty}</span>
+        <span style="display:flex;align-items:center;gap:10px">
+          <span>KES ${(i.price * i.qty).toLocaleString()}</span>
+          <button class="remove-btn" onclick="removeFromCart(${i.id})">✕</button>
+        </span>
+      </div>
+    `).join('');
+
+    // Update order summary in form
+    const sum = document.getElementById('order-summary');
+    if (sum) {
+      sum.innerHTML = '<strong style="font-size:12px">Order summary</strong><br>' +
+        cart.map(i => `${i.name} ×${i.qty} — KES ${(i.price * i.qty).toLocaleString()}`).join('<br>') +
+        `<br><strong>Total: KES ${total.toLocaleString()}</strong>`;
+    }
+  }
+
+  /* ================================================================
+     CART — TOGGLE PANEL
+  ================================================================ */
+  function toggleCart() {
+    document.getElementById('cart-panel').classList.toggle('open');
+  }
+
+  /* ================================================================
+     ORDER FORM — SHOW
+  ================================================================ */
+  function showOrderForm() {
+    document.getElementById('order-form').classList.add('open');
+    document.getElementById('cart-panel').classList.remove('open');
+    document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ================================================================
+     ORDER FORM — SUBMIT
+  ================================================================ */
+  function submitOrder() {
+    const name  = document.getElementById('cust-name').value.trim();
+    const phone = document.getElementById('cust-phone').value.trim();
+    if (!name || !phone) {
+      alert('Please enter your name and phone number to proceed.');
+      return;
+    }
+    document.getElementById('success-msg').style.display = 'block';
+    document.querySelector('.submit-order').style.display = 'none';
+  }
+
+  /* ================================================================
+     WHATSAPP — ORDER VIA CART
+  ================================================================ */
+  function orderViaWhatsApp() {
+    const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    const items = cart.map(i => `${i.name} x${i.qty} (KES ${(i.price * i.qty).toLocaleString()})`).join(', ');
+    const msg = `Hello GeeLight Enterprise! I'd like to order: ${items}. Total: KES ${total.toLocaleString()}. Please confirm.`;
+    openWhatsAppMsg(msg);
+  }
+
+  /* ================================================================
+     WHATSAPP — GENERAL CONTACT
+  ================================================================ */
+  function openWhatsApp() {
+    openWhatsAppMsg("Hello GeeLight Enterprise! I'd like to place an order.");
+  }
+
+  function openWhatsAppMsg(msg) {
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  /* ================================================================
+     SCROLL TO SECTION
+  ================================================================ */
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ================================================================
+     STAT COUNTER ANIMATION
+  ================================================================ */
+  function animateStats() {
+    const targets = [
+      { id: 's1', end: 50,  suffix: '+' },
+      { id: 's2', end: 4,   suffix: 'h' },
+      { id: 's3', end: 100, suffix: '%' },
+    ];
+    targets.forEach(({ id, end, suffix }) => {
+      let cur = 0;
+      const el   = document.getElementById(id);
+      const step = end / 30;
+      const iv   = setInterval(() => {
+        cur = Math.min(cur + step, end);
+        el.textContent = Math.round(cur) + suffix;
+        if (cur >= end) clearInterval(iv);
+      }, 40);
+    });
+  }
+
+  /* ================================================================
+     HERO PARTICLES
+  ================================================================ */
+  function createParticles() {
+    const container = document.getElementById('hero-particles');
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left:${Math.random() * 100}%;
+        top:${Math.random() * 100}%;
+        width:${4 + Math.random() * 7}px;
+        height:${4 + Math.random() * 7}px;
+        animation-duration:${3 + Math.random() * 4}s;
+        animation-delay:${Math.random() * 3}s;
+        opacity:${0.15 + Math.random() * 0.35};
+      `;
+      container.appendChild(p);
+    }
+  }
+
+  /* ================================================================
+     TYPEWRITER EFFECT
+  ================================================================ */
+  function typeWriter() {
+    let pi = 0, ci = 0, deleting = false;
+    const el = document.getElementById('typed');
+    function tick() {
+      const phrase = PHRASES[pi];
+      if (!deleting) {
+        el.textContent = phrase.slice(0, ci + 1);
+        ci++;
+        if (ci === phrase.length) {
+          setTimeout(() => { deleting = true; tick(); }, 1800);
+          return;
+        }
+      } else {
+        el.textContent = phrase.slice(0, ci - 1);
+        ci--;
+        if (ci === 0) {
+          deleting = false;
+          pi = (pi + 1) % PHRASES.length;
+        }
+      }
+      setTimeout(tick, deleting ? 55 : 90);
+    }
+    tick();
+  }
+
+  /* ================================================================
+     INIT — run everything on page load
+  ================================================================ */
+  createParticles();
+  typeWriter();
+  renderProducts('all');
+  setTimeout(animateStats, 500);
+
+</script>
+</body>
+</html>
